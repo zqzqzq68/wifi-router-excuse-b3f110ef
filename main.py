@@ -8,13 +8,21 @@ EXCUSE = (
 )
 
 
+def validate(line: str) -> str:
+    """Return the line unchanged if it fits the one-line gate."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"excuse must be 1-200 characters, got {len(line)}")
+    if line.strip() != line or "\n" in line or "\r" in line:
+        raise ValueError("excuse must be a single trimmed line")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(EXCUSE) <= 200
-    assert "\n" not in EXCUSE
+    line = validate(EXCUSE)
     output = Path("/output/entry.txt")
     output.parent.mkdir(parents=True, exist_ok=True)
-    output.write_text(EXCUSE, encoding="utf-8")
-    print(EXCUSE)
+    output.write_text(line, encoding="utf-8")
+    print(line)
 
 
 if __name__ == "__main__":
